@@ -27,7 +27,6 @@ public class TicTacWidget extends JComponent {
      * sets parameter type of this widget, if it wasn't already set
      */
     public void setType(TicTacType type){
-        if (this.type != TicTacType.NONE) return;
         this.type = type;
         this.repaint();
     }
@@ -38,23 +37,22 @@ public class TicTacWidget extends JComponent {
     
     @Override
     protected void paintComponent(Graphics g) {
-        System.out.println("painting tiles...");
-        int offset = 4;
+        int offset = 6;
         super.paintComponent(g); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
         Graphics2D g2 = (Graphics2D) g;
         g2.setStroke(new BasicStroke(2));
         g.drawRect(0, 0, this.getWidth(), this.getHeight());
-        g2.setStroke(new BasicStroke(8));
+        g2.setStroke(new BasicStroke(offset, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
         switch (type) {
             case CROSS -> {
                 g.setColor(Color.red);
-                g.drawLine(offset, offset, this.getWidth()-offset, this.getHeight()-offset);
-                g.drawLine(0, this.getHeight() - 2*offset, this.getWidth() - 2*offset, 0);
+                g.drawLine(offset, offset, this.getWidth() - offset, this.getHeight() - offset);
+                g.drawLine(offset, this.getHeight() - offset, this.getWidth() - offset, offset);
             }
             case CIRCLE -> {
                 g.setColor(Color.blue);
-                g.drawOval(0, 0, this.getWidth(), this.getHeight());
+                g.drawOval(offset/2, offset/2, this.getWidth() - offset, this.getHeight() - offset);
             }
         }
     }

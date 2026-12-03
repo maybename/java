@@ -18,10 +18,10 @@ public class TicTacModel {
         if (width < 3 || height < 3) throw new RuntimeException("Bad size, must be biger than 2x2");
         this.height = height;
         this.width = width;
-        emptyPlan();
+        this.emptyPlan();
     }
 
-    public void emptyPlan(){
+    private void emptyPlan(){
         plan = new TicTacType[height][width];
         for (int i = 0; i < height; i ++){
             for (int j = 0; j < width; j ++){
@@ -39,15 +39,14 @@ public class TicTacModel {
     }    
     
     public void setTileType(int x, int y, TicTacType type){
-        if (x < width && x > 0) throw new ArrayIndexOutOfBoundsException("Bad X");
-        if (y < height && y > 0) throw new ArrayIndexOutOfBoundsException("Bad Y");
+        if (x < width && x < 0) throw new ArrayIndexOutOfBoundsException("Bad X");
+        if (y < height && y < 0) throw new ArrayIndexOutOfBoundsException("Bad Y");
         
         plan[y][x] = type;
     }
     public TicTacType getTileType(int x, int y){
-        if (x < width && x > 0) throw new ArrayIndexOutOfBoundsException("Bad X");
-        if (y < height && y > 0) throw new ArrayIndexOutOfBoundsException("Bad Y");
-        
+        if (x < width && x < 0) throw new ArrayIndexOutOfBoundsException("Bad X");
+        if (y < height && y < 0) throw new ArrayIndexOutOfBoundsException("Bad Y");
         return plan[y][x];
     }
     
