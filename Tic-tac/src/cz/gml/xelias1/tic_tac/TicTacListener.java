@@ -9,5 +9,5 @@ package cz.gml.xelias1.tic_tac;
  * @author xelias1
  */
 public interface TicTacListener {
-    
+    public void callback();
 }
