@@ -46,3 +46,11 @@ IDE = Integration Development enviroment
 - třídy, které jsou zodpovědné za zobrazení - napojené na model
 ### CONTROLLER
 - třídy, které mění data modelu = herní logika
+
+## Callback
+- "zpětné volání" - předává informace o změně dat
+- např.: informování view vrstvy o změně
+### Listener
+- rozhraní, určuje, co za funkci zavolat jako callback pro danou class
+- neobsahuje logiku, jen zaručuje stejnou strukturu
+  - procházení listenerů jako list a volání jejich callbacku
